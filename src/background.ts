@@ -60,13 +60,18 @@ chrome.action.onClicked.addListener((tab) => {
     return;
   }
 
+  //-- Prefer the flow/env actually shown in the address bar over the network-derived
+  //-- cache: solution list/detail views can fire background API calls for sibling flows,
+  //-- which would otherwise overwrite lastMatchedRequest with the wrong flow ID.
+  const tabUrlMatch = extractFlowDataFromTabUrl(tab.url);
+  const envId = tabUrlMatch?.envId ?? tabState.lastMatchedRequest.envId;
+  const flowId = tabUrlMatch?.flowId ?? tabState.lastMatchedRequest.flowId;
+
   state.initiatorTabId = tab.id;
 
   chrome.tabs.create(
     {
-      url: `${chrome.runtime.getURL("app.html")}?envId=${
-        tabState.lastMatchedRequest.envId
-      }&flowId=${tabState.lastMatchedRequest.flowId}`,
+      url: `${chrome.runtime.getURL("app.html")}?envId=${envId}&flowId=${flowId}`,
     },
     (appTab) => {
       state.appTabId = appTab.id;
