@@ -30,7 +30,7 @@
   },
   "dependencies": {
     "@fluentui/react": "^8.64.2",
-    "@monaco-editor/react": "^4.4.1",
+    "@monaco-editor/react": "^4.7.0",
     "monaco-editor": "^0.33.0",
     "react": "^18.0.0",
     "react-dom": "^18.0.0",
