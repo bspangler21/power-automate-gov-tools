@@ -11,7 +11,7 @@ Power Automate Gov Tools is a Chrome/Edge browser extension (Manifest V3) that l
 - **Editor:** Monaco Editor (`@monaco-editor/react`)
 - **Bundler:** Webpack 5 (two entry points: `background.ts` and `app.tsx`)
 - **Platform:** Chrome Extension Manifest V3
-- **Package Manager:** npm
+- **Package Manager:** bun
 - **License:** GPL v3
 
 ## Project Structure
@@ -62,18 +62,18 @@ scripts/pack-extension.ps1         # PowerShell script to pack .crx
 
 | Command | Description |
 |---|---|
-| `npm install` | Install dependencies |
-| `npm start` | Development mode with Webpack watch + progress |
-| `npm run build` | Production build (cleans `dist/`, builds with `NODE_ENV=production`) |
-| `npm run clean` | Remove `dist/` directory |
+| `bun install` | Install dependencies |
+| `bun start` | Development mode with Webpack watch + progress |
+| `bun run build` | Production build (cleans `dist/`, builds with `NODE_ENV=production`) |
+| `bun run clean` | Remove `dist/` directory |
 
-To develop locally: run `npm start`, then load the `dist/` directory as an unpacked extension in Chrome/Edge.
+To develop locally: run `bun start`, then load the `dist/` directory as an unpacked extension in Chrome/Edge.
 
 ## CI
 
 GitHub Actions (`.github/workflows/build.yml`) runs on push/PR to `main`:
 - Node.js 22.x on `ubuntu-latest`
-- `npm ci` then `npm run build`
+- `bun install --frozen-lockfile` then `bun run build`
 - Uploads `dist/` as a build artifact
 
 ## Testing
