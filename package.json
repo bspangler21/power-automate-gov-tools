@@ -22,7 +22,7 @@
     "cross-zip-cli": "^1.0.0",
     "css-loader": "^6.7.1",
     "monaco-editor-webpack-plugin": "^7.0.1",
-    "rimraf": "^3.0.2",
+    "rimraf": "^6.1.6",
     "style-loader": "^3.3.1",
     "ts-loader": "^9.6.0",
     "typescript": "^5.9.3",
