@@ -1,13 +1,13 @@
 {
   "name": "power-automate-gov-tools",
-  "version": "1.0.0",
+  "version": "1.4.0",
   "description": "The Chrome/Edge extension that enables editing a Power Automate flow definition as JSON in commercial, GCC, and GCC High tenants. Built from Kamil Rithaler's Power Automate Tools extension.",
   "packageManager": "bun@1.4.4",
   "main": "dist/app.js",
   "scripts": {
     "build": "cross-env NODE_ENV=production && bun run clean && webpack",
     "clean": "rimraf dist",
-    "pack_bak": "pwsh .\\scripts\\pack-extension.ps1",
+    "pack": "pwsh -NoProfile -File ./scripts/pack-extension.ps1",
     "publish": "bun run build && bun run pack",
     "start": "cross-env NODE_ENV=development && webpack --watch --progress"
   },
