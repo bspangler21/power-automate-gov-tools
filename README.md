@@ -25,14 +25,40 @@ The reason behind creating this extension is constantly struggling with repetiti
 3. Click the extension icon.
 4. Edit your flow!
 
+### Publishing
+
+The packing script uses Chrome from `%ProgramFiles%\Google\Chrome\Application`; Chrome does not need to be on `PATH`.
+
+To generate a pem key the first time (subsequent runs should be able to use `bun run publish`), run these commands from PowerShell in the repo root:
+
+```powershell
+& "$env:ProgramFiles\Google\Chrome\Application\chrome.exe" "--pack-extension=$($PWD.Path)\dist"
+```
+
+```powershell
+Rename-Item -LiteralPath .\dist.pem -NewName pa-tools.pem
+```
+
 ## Change Log
 
+### v1.5
+
+- Migrated package manager to Bun
+- Update packages and dependencies
+- Update the publishing script
+
+### v1.4
+
+- Updated project name and version references to "Power Automate Gov Tools"
+
 ### v1.3
+
 - Migrated to the new Power Platform API (`*.api.powerplatform.com`)
 - Fixed flow detection for solution flows and multiple environments
 - Per-tab state tracking for auth tokens and API URLs
 
 ### v1.2
+
 - Fixed the issue of saving a flow
 - Support for launching from the new Power Automate designer
 - Improved launching from the Power Apps Portal
