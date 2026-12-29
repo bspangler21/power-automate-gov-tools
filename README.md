@@ -29,7 +29,7 @@ The reason behind creating this extension is constantly struggling with repetiti
 
 The packing script uses Chrome from `%ProgramFiles%\Google\Chrome\Application`; Chrome does not need to be on `PATH`.
 
-To generate a pem key, run these commands from PowerShell in the repo root:
+To generate a pem key the first time (subsequent runs should be able to use `bun run publish`), run these commands from PowerShell in the repo root:
 
 ```powershell
 & "$env:ProgramFiles\Google\Chrome\Application\chrome.exe" "--pack-extension=$($PWD.Path)\dist"
@@ -44,7 +44,8 @@ Rename-Item -LiteralPath .\dist.pem -NewName pa-tools.pem
 ### v1.5
 
 - Migrated package manager to Bun
-- 
+- Update packages and dependencies
+- Update the publishing script
 
 ### v1.4
 
